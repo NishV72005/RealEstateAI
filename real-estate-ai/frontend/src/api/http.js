@@ -1,7 +1,7 @@
 import axios from "axios"
 import { clearAuthTokens, getAccessToken, getRefreshToken, setAuthTokens } from "./session"
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000"
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://estate-ai-backend-wbfh.onrender.com"
 
 const http = axios.create({
   baseURL: API_BASE_URL,

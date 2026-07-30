@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import axios from "axios"
+import http from "../api/http"
 
 export default function Predictor(){
 
@@ -24,7 +24,7 @@ export default function Predictor(){
  })
 
  useEffect(()=>{
-   axios.get("http://localhost:5000/properties")
+  http.get("/properties")
    .then(res=>{
      setOptions({
        location: res.data.filterOptions.location,
@@ -39,10 +39,7 @@ export default function Predictor(){
  }
 
  const predict = async ()=>{
-   const res = await axios.post(
-     "http://localhost:5000/predict",
-     form
-   )
+   const res = await http.post("/predict", form)
    setPrice(res.data.predicted_price)
  }
 

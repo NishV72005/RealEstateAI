@@ -26,6 +26,7 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || ""
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || ""
 const GOOGLE_REDIRECT_URI =
   process.env.GOOGLE_REDIRECT_URI || "http://localhost:5000/auth/google/callback"
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL || ""
 
 const DATASET_PATH = path.join(__dirname, "..", "datasets", "bangalore_house_prices.csv")
 const NUMERIC_FIELDS = ["area", "bhk", "bath", "balcony", "parking", "age", "price"]
@@ -1045,7 +1046,11 @@ app.get("/heatmap", (req, res) => {
 
 app.post("/predict", async (req, res) => {
   try {
-    const response = await axios.post("http://127.0.0.1:8000/predict-price", req.body)
+    if (!ML_SERVICE_URL) {
+      return res.status(503).json({ error: "ML service is not configured" })
+    }
+
+    const response = await axios.post(`${ML_SERVICE_URL}/predict-price`, req.body)
 
     res.json(response.data)
   } catch {

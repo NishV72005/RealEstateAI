@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
 import { Link } from "react-router-dom"
 import FilterBar from "../components/FilterBar"
 import PropertyCard from "../components/PropertyCard"
@@ -27,7 +26,7 @@ export default function Listings() {
       setError("")
 
       try {
-        const res = await axios.get("http://localhost:5000/properties", {
+        const res = await http.get("/properties", {
           params: {
             ...filters,
             page,

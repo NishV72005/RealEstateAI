@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import axios from "axios"
 import { useSearchParams } from "react-router-dom"
+import http from "../api/http"
 
 function formatNumber(value) {
   return new Intl.NumberFormat("en-IN").format(Math.round(value))
@@ -23,7 +23,7 @@ export default function Heatmap() {
       setError("")
 
       try {
-        const res = await axios.get("http://localhost:5000/heatmap", {
+        const res = await http.get("/heatmap", {
           params: {
             location: queryLocation || undefined,
           },
