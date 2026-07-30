@@ -3,7 +3,7 @@ function About() {
     <section className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
       <div className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-2xl shadow-black/30">
         <img
-          src="https://source.unsplash.com/1600x600/?bangalore,india,city"
+          src="/bangalore.jpg"
           alt="Welcome to Bangalore"
           className="h-72 w-full object-cover sm:h-80"
         />
