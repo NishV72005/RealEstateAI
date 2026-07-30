@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 import { Link, useParams } from "react-router-dom"
+import AuthShell from "../components/AuthShell"
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://estate-ai-backend-wbfh.onrender.com"
 
@@ -43,18 +44,28 @@ export default function VerifyEmail() {
   }, [token])
 
   return (
-    <section className="mx-auto w-full max-w-2xl px-5 py-10 sm:px-6 lg:px-8">
-      <div className="glass-card rounded-3xl p-6 sm:p-8">
+    <AuthShell
+      eyebrow="Email Verification"
+      title="Confirm your email"
+      description="We’re checking your verification token so you can continue into your account."
+      points={[
+        "This step activates your account.",
+        "If the token expired, register again or request a new one.",
+        "Once verified, you can log in immediately.",
+      ]}
+    >
+      <div className="mb-6">
         <h1 className="text-3xl font-semibold text-white">Email Verification</h1>
         <p className={`mt-4 text-sm ${failed ? "text-red-300" : "text-emerald-300"}`}>{status}</p>
-        <Link
-          to="/login"
-          className="mt-6 inline-block rounded-2xl border border-cyan-300/30 bg-cyan-400/15 px-5 py-2.5 text-sm font-medium text-cyan-100 transition hover:bg-cyan-400/25"
-        >
-          Go to Login
-        </Link>
       </div>
-    </section>
+
+      <Link
+        to="/login"
+        className="inline-flex rounded-2xl border border-cyan-300/30 bg-cyan-400/15 px-5 py-3 text-sm font-medium text-cyan-100 transition hover:bg-cyan-400/25"
+      >
+        Go to Login
+      </Link>
+    </AuthShell>
   )
 }
 
